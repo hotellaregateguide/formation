@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formation Mews · Réception</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d1117;
+    --paper: #f7f4ef;
+    --cream: #ede9e1;
+    --gold: #c8922a;
+    --gold-light: #f0d99a;
+    --rust: #b84c23;
+    --sage: #4a6355;
+    --mist: #8fa8b5;
+    --white: #ffffff;
+    --radius: 4px;
+    --shadow: 0 2px 20px rgba(13,17,23,0.08);
+    --shadow-lg: 0 8px 40px rgba(13,17,23,0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--ink);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 56px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+  .nav-logo { font-family: 'DM Serif Display', serif; color: var(--gold); font-size: 1.1rem; letter-spacing: 0.5px; }
+  .nav-logo span { color: var(--white); font-size: 0.75rem; font-family: 'DM Sans', sans-serif; font-weight: 300; margin-left: 8px; opacity: 0.6; }
+  .nav-links { display: flex; gap: 4px; }
+  .nav-btn {
+    background: none; border: none; color: rgba(255,255,255,0.65);
+    font-family: 'DM Sans', sans-serif; font-size: 0.78rem; font-weight: 500;
+    padding: 6px 12px; border-radius: 3px; cursor: pointer;
+    transition: all 0.2s; letter-spacing: 0.3px; text-transform: uppercase;
+  }
+  .nav-btn:hover, .nav-btn.active { background: var(--gold); color: var(--ink); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(200,146,42,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 30%, rgba(74,99,85,0.12) 0%, transparent 50%);
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem; position: relative;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem); color: var(--white);
+    line-height: 1.1; position: relative; margin-bottom: 1rem;
+  }
+  .hero h1 em { color: var(--gold); font-style: italic; }
+  .hero p {
+    color: rgba(255,255,255,0.55); font-size: 1rem; max-width: 520px;
+    margin: 0 auto 2.5rem; position: relative;
+  }
+  .hero-meta {
+    display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+    position: relative;
+  }
+  .hero-badge {
+    display: flex; align-items: center; gap: 6px;
+    color: rgba(255,255,255,0.5); font-size: 0.8rem;
+  }
+  .hero-badge::before { content: '◆'; color: var(--gold); font-size: 0.5rem; }
+
+  /* ── MODULE GRID ── */
+  .modules-section { padding: 4rem 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem; color: var(--ink); margin-bottom: 2.5rem;
+  }
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .module-card {
+    background: var(--white);
+    border: 1px solid var(--cream);
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: var(--shadow);
+  }
+  .module-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .module-card-header {
+    padding: 1.5rem 1.5rem 1rem;
+    display: flex; align-items: flex-start; gap: 1rem;
+    border-bottom: 1px solid var(--cream);
+  }
+  .module-icon {
+    width: 44px; height: 44px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+  .m1 .module-icon { background: #e8f4fd; }
+  .m2 .module-icon { background: #fdf3e8; }
+  .m3 .module-icon { background: #e8f4ed; }
+  .m4 .module-icon { background: #fde8e8; }
+  .m5 .module-icon { background: #ede8fd; }
+  .module-num { font-size: 0.65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; opacity: 0.4; }
+  .module-title { font-family: 'DM Serif Display', serif; font-size: 1.2rem; line-height: 1.2; margin-top: 2px; }
+  .module-body { padding: 1rem 1.5rem 1.5rem; }
+  .module-desc { font-size: 0.88rem; color: #555; margin-bottom: 1rem; }
+  .module-steps-preview { display: flex; flex-direction: column; gap: 4px; }
+  .step-dot {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.8rem; color: #666;
+  }
+  .step-dot::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0;
+  }
+  .module-footer {
+    padding: 0.75rem 1.5rem;
+    background: var(--paper);
+    border-top: 1px solid var(--cream);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .module-tag {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; padding: 3px 8px; border-radius: 3px;
+  }
+  .tag-cyan { background: #e8f4fd; color: #1a6fa8; }
+  .tag-gold { background: #fdf3e8; color: #8c5e0e; }
+  .tag-green { background: #e8f4ed; color: #1a6e3a; }
+  .tag-red { background: #fde8e8; color: #8c1a1a; }
+  .tag-purple { background: #ede8fd; color: #4a1a8c; }
+  .open-btn {
+    background: var(--ink); color: var(--white);
+    border: none; padding: 6px 14px; border-radius: 3px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.78rem; font-weight: 600;
+    cursor: pointer; transition: background 0.2s; letter-spacing: 0.5px;
+  }
+  .open-btn:hover { background: var(--gold); color: var(--ink); }
+
+  /* ── MODAL ── */
+  .overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(13,17,23,0.75); z-index: 200;
+    align-items: flex-start; justify-content: center;
+    padding: 2rem 1rem; overflow-y: auto;
+  }
+  .overlay.open { display: flex; }
+  .modal {
+    background: var(--white); border-radius: 8px;
+    width: 100%; max-width: 780px;
+    box-shadow: var(--shadow-lg);
+    animation: slideUp 0.25s ease;
+  }
+  @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .modal-header {
+    background: var(--ink); padding: 1.75rem 2rem;
+    border-radius: 8px 8px 0 0;
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .modal-title { font-family: 'DM Serif Display', serif; color: var(--white); font-size: 1.6rem; }
+  .modal-subtitle { color: var(--gold); font-size: 0.8rem; font-weight: 500; margin-top: 4px; }
+  .close-btn {
+    background: rgba(255,255,255,0.1); border: none; color: var(--white);
+    width: 32px; height: 32px; border-radius: 50%;
+    font-size: 1.1rem; cursor: pointer; transition: background 0.2s;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .close-btn:hover { background: rgba(255,255,255,0.25); }
+  .modal-body { padding: 2rem; }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 4px; margin-bottom: 2rem; flex-wrap: wrap; }
+  .tab {
+    background: var(--paper); border: 1px solid var(--cream);
+    padding: 7px 16px; border-radius: 3px; font-size: 0.8rem;
+    font-family: 'DM Sans', sans-serif; font-weight: 600; cursor: pointer;
+    transition: all 0.15s; letter-spacing: 0.3px;
+  }
+  .tab.active { background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .tab:hover:not(.active) { border-color: var(--gold); color: var(--gold); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* Steps */
+  .steps-list { display: flex; flex-direction: column; gap: 1.25rem; }
+  .step {
+    display: flex; gap: 1rem;
+    padding: 1.25rem; background: var(--paper);
+    border-radius: 4px; border-left: 3px solid var(--gold);
+  }
+  .step-number {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--gold); color: var(--ink);
+    font-weight: 700; font-size: 0.85rem;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .step-content h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; }
+  .step-content p { font-size: 0.85rem; color: #555; }
+  .step-content .tip {
+    margin-top: 6px; padding: 6px 10px;
+    background: var(--gold-light); border-radius: 3px;
+    font-size: 0.8rem; color: #6b4a00;
+  }
+  .step-content .warning {
+    margin-top: 6px; padding: 6px 10px;
+    background: #fde8e8; border-radius: 3px;
+    font-size: 0.8rem; color: #8c1a1a;
+  }
+
+  /* Link resource */
+  .resource-link {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 16px; background: var(--paper);
+    border: 1px solid var(--cream); border-radius: 4px;
+    text-decoration: none; color: var(--ink);
+    font-size: 0.85rem; transition: border-color 0.2s;
+    margin-bottom: 8px;
+  }
+  .resource-link:hover { border-color: var(--gold); }
+  .resource-link .rl-icon { font-size: 1.1rem; }
+  .resource-link .rl-label { font-weight: 600; }
+  .resource-link .rl-desc { font-size: 0.78rem; color: #888; }
+  .resource-link .rl-arrow { margin-left: auto; color: var(--gold); }
+
+  /* Quiz */
+  .quiz-q { margin-bottom: 1.5rem; }
+  .quiz-q h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.75rem; }
+  .quiz-options { display: flex; flex-direction: column; gap: 6px; }
+  .quiz-opt {
+    padding: 10px 14px; background: var(--paper);
+    border: 1px solid var(--cream); border-radius: 4px;
+    cursor: pointer; font-size: 0.85rem; transition: all 0.15s;
+  }
+  .quiz-opt:hover { border-color: var(--gold); }
+  .quiz-opt.correct { background: #e8f4ed; border-color: #2d7a4f; color: #1a5c36; font-weight: 600; }
+  .quiz-opt.wrong { background: #fde8e8; border-color: #c0392b; color: #8c1a1a; }
+  .quiz-feedback {
+    display: none; margin-top: 8px; padding: 8px 12px;
+    border-radius: 3px; font-size: 0.82rem; font-weight: 500;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: #e8f4ed; color: #1a5c36; }
+  .quiz-feedback.ko { background: #fde8e8; color: #8c1a1a; }
+
+  /* Progress bar */
+  .progress-bar { height: 3px; background: var(--cream); border-radius: 2px; margin-bottom: 1.5rem; }
+  .progress-fill { height: 100%; background: var(--gold); border-radius: 2px; transition: width 0.4s; }
+
+  /* Info box */
+  .info-box {
+    padding: 1rem 1.25rem; border-radius: 4px; font-size: 0.85rem;
+    margin-bottom: 1rem;
+  }
+  .info-box.blue { background: #e8f4fd; border-left: 3px solid #1a6fa8; }
+  .info-box.gold { background: #fdf3e8; border-left: 3px solid var(--gold); }
+  .info-box.green { background: #e8f4ed; border-left: 3px solid #2d7a4f; }
+  .info-box h5 { font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+
+  /* Footer */
+  footer {
+    background: var(--ink); color: rgba(255,255,255,0.4);
+    text-align: center; padding: 2rem;
+    font-size: 0.8rem; margin-top: 4rem;
+  }
+  footer span { color: var(--gold); }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .hero { padding: 3rem 1.5rem; }
+    .modules-section { padding: 2.5rem 1.25rem; }
+    .modal-body { padding: 1.25rem; }
+    .modal-header { padding: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Mews <span>Guide Formation Réception</span></div>
+  <div class="nav-links">
+    <button class="nav-btn" onclick="scrollTo(0,0)">Accueil</button>
+    <button class="nav-btn" onclick="openModule(0)">Check-in</button>
+    <button class="nav-btn" onclick="openModule(1)">Check-out</button>
+    <button class="nav-btn" onclick="openModule(2)">Facturation</button>
+    <button class="nav-btn" onclick="openModule(3)">Groupes</button>
+    <button class="nav-btn" onclick="openModule(4)">Night Audit</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Guide interne · Hôtel</div>
+  <h1>Formation <em>Mews</em><br>Réception</h1>
+  <p>L'essentiel des procédures opérationnelles pour maîtriser Mews rapidement et sans erreur.</p>
+  <div class="hero-meta">
+    <div class="hero-badge">5 modules clés</div>
+    <div class="hero-badge">Fiches étapes + Quiz</div>
+    <div class="hero-badge">Liens aide officielle</div>
+  </div>
+</div>
+
+<!-- MODULES GRID -->
+<section class="modules-section">
+  <div class="section-label">Modules de formation</div>
+  <div class="section-title">Choisissez votre module</div>
+  <div class="modules-grid">
+
+    <!-- MODULE 1 : CHECK-IN -->
+    <div class="module-card m1" onclick="openModule(0)">
+      <div class="module-card-header">
+        <div class="module-icon">🛎️</div>
+        <div>
+          <div class="module-num">Module 01</div>
+          <div class="module-title">Check-in individuel</div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="module-desc">Accueillir un client, vérifier la réservation, encaisser et attribuer la chambre dans Mews.</div>
+        <div class="module-steps-preview">
+          <div class="step-dot">Rechercher la réservation</div>
+          <div class="step-dot">Vérifier identité & pré-autorisation</div>
+          <div class="step-dot">Attribuer la chambre & check-in</div>
+          <div class="step-dot">Remettre les clés & informer le client</div>
+        </div>
+      </div>
+      <div class="module-footer">
+        <span class="module-tag tag-cyan">Réception AM/PM</span>
+        <button class="open-btn">Ouvrir →</button>
+      </div>
+    </div>
+
+    <!-- MODULE 2 : CHECK-OUT -->
+    <div class="module-card m2" onclick="openModule(1)">
+      <div class="module-card-header">
+        <div class="module-icon">🗝️</div>
+        <div>
+          <div class="module-num">Module 02</div>
+          <div class="module-title">Check-out & facturation</div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="module-desc">Clôturer un séjour, présenter la facture, encaisser et fermer le compte client.</div>
+        <div class="module-steps-preview">
+          <div class="step-dot">Préparer le départ (rapport départs)</div>
+          <div class="step-dot">Vérifier les extras & routing</div>
+          <div class="step-dot">Présenter la facture au client</div>
+          <div class="step-dot">Encaissement & clôture du bill</div>
+        </div>
+      </div>
+      <div class="module-footer">
+        <span class="module-tag tag-gold">Réception AM</span>
+        <button class="open-btn">Ouvrir →</button>
+      </div>
+    </div>
+
+    <!-- MODULE 3 : FACTURATION INDIVIDUELLE -->
+    <div class="module-card m3" onclick="openModule(2)">
+      <div class="module-card-header">
+        <div class="module-icon">🧾</div>
+        <div>
+          <div class="module-num">Module 03</div>
+          <div class="module-title">Facturation individuelle</div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="module-desc">Gérer les bills, les extras, factures entreprise et avoirs dans Mews.</div>
+        <div class="module-steps-preview">
+          <div class="step-dot">Ouvrir l'écran de paiement</div>
+          <div class="step-dot">Affecter les prestations</div>
+          <div class="step-dot">Facturer en compte société</div>
+          <div class="step-dot">Émettre une facture / avoir</div>
+        </div>
+      </div>
+      <div class="module-footer">
+        <span class="module-tag tag-green">Compta / Réception</span>
+        <button class="open-btn">Ouvrir →</button>
+      </div>
+    </div>
+
+    <!-- MODULE 4 : GROUPES -->
+    <div class="module-card m4" onclick="openModule(3)">
+      <div class="module-card-header">
+        <div class="module-icon">👥</div>
+        <div>
+          <div class="module-num">Module 04</div>
+          <div class="module-title">Facturation groupe</div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="module-desc">Check-in/out collectif, routing de facturation groupe, facture maître.</div>
+        <div class="module-steps-preview">
+          <div class="step-dot">Créer / retrouver le bloc groupe</div>
+          <div class="step-dot">Check-in en masse</div>
+          <div class="step-dot">Paramétrer le routing groupe</div>
+          <div class="step-dot">Facture maître & individuelles</div>
+        </div>
+      </div>
+      <div class="module-footer">
+        <span class="module-tag tag-red">Groupes & Séminaires</span>
+        <button class="open-btn">Ouvrir →</button>
+      </div>
+    </div>
+
+    <!-- MODULE 5 : NIGHT AUDIT -->
+    <div class="module-card m5" onclick="openModule(4)">
+      <div class="module-card-header">
+        <div class="module-icon">🌙</div>
+        <div>
+          <div class="module-num">Module 05</div>
+          <div class="module-title">Clôture & Night Audit</div>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="module-desc">Procédure de clôture caisse, réconciliation des comptes et bascule journalière.</div>
+        <div class="module-steps-preview">
+          <div class="step-dot">Vérifier les départs non clôturés</div>
+          <div class="step-dot">Clôturer & réconcilier la caisse</div>
+          <div class="step-dot">Contrôler les rapports Mews</div>
+          <div class="step-dot">Valider la bascule de journée</div>
+        </div>
+      </div>
+      <div class="module-footer">
+        <span class="module-tag tag-purple">Nuit / Superviseur</span>
+        <button class="open-btn">Ouvrir →</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ MODALS ═══════════ -->
+
+<!-- MODAL 1 : CHECK-IN -->
+<div class="overlay" id="modal-0">
+<div class="modal">
+  <div class="modal-header">
+    <div>
+      <div class="modal-title">🛎️ Check-in individuel</div>
+      <div class="modal-subtitle">Module 01 · Réception AM/PM</div>
+    </div>
+    <button class="close-btn" onclick="closeModal(0)">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab(this,'ci-steps')">📋 Étapes</button>
+      <button class="tab" onclick="switchTab(this,'ci-links')">🔗 Ressources</button>
+      <button class="tab" onclick="switchTab(this,'ci-quiz')">✅ Quiz</button>
+    </div>
+
+    <div id="ci-steps" class="tab-content active">
+      <div class="info-box blue"><h5>Avant d'arriver</h5>Consulter le rapport des arrivées du jour depuis le <strong>tableau de bord Mews</strong> (icône « Arrivals »). Repérer les préenregistrements en ligne et les pré-autorisations déjà prises.</div>
+      <div class="steps-list">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h4>Rechercher la réservation</h4>
+            <p>Barre de recherche en haut → saisir nom du client ou numéro de réservation. Cliquer sur la réservation correspondante pour l'ouvrir.</p>
+            <div class="tip">💡 Si plusieurs homonymes : vérifier les dates de séjour et le type de chambre.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h4>Vérifier le profil client</h4>
+            <p>Contrôler nom, prénom, email. Vérifier si une pré-autorisation CB est déjà enregistrée (statut « Preauthorized »). Si absente : demander la CB et effectuer la pré-autorisation via Mews Payments.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h4>Vérifier la chambre assignée</h4>
+            <p>Contrôler que la chambre est propre (statut Housekeeping = « Clean »). Modifier l'attribution si nécessaire depuis le plan de l'hôtel.</p>
+            <div class="warning">⚠️ Ne jamais attribuer une chambre en statut « Dirty » ou « Out of order ».</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h4>Effectuer le check-in dans Mews</h4>
+            <p>Ouvrir la réservation → bouton <strong>« Check-in »</strong>. Confirmer l'action. Le statut passe de « Arriving » à « Checked-in ».</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">5</div>
+          <div class="step-content">
+            <h4>Remettre les clés & informer le client</h4>
+            <p>Encoder les clés (si système de serrures intégré). Informer : horaire petit-déjeuner, WiFi, check-out, services disponibles.</p>
+            <div class="tip">💡 Mentionner le Guest Portal si votre établissement l'utilise (self check-out possible).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ci-links" class="tab-content">
+      <div class="info-box gold"><h5>Documentation officielle Mews</h5>Liens directs vers l'aide Mews en français et en anglais.</div>
+      <a class="resource-link" href="https://help.mews.com/s/article/check-in-a-reservation?language=fr" target="_blank">
+        <span class="rl-icon">📘</span>
+        <div><div class="rl-label">Check-in d'une réservation</div><div class="rl-desc">help.mews.com · Procédure officielle</div></div>
+        <span class="rl-arrow">↗</span>
+      </a>
+      <a class="resource-link" href="https://help.mews.com/s/article/create-a-reservation?language=fr" target="_blank">
+        <span class="rl-icon">📋</span>
+        <div><div class="rl-label">Créer une réservation</div><div class="rl-desc">help.mews.com · Nouvelle réservation manuelle</div></div>
+        <span class="rl-arrow">↗</span>
+      </a>
+      <a class="resource-link" href="https://help.mews.com/s/article/online-check-in?language=fr" target="_blank">
+        <span class="rl-icon">📱</span>
+        <div><div class="rl-label">Comprendre le check-in en ligne</div><div class="rl-desc">help.mews.com · Guest Portal & préenregistrement</div></div>
+        <span class="rl-arrow">↗</span>
+      </a>
+      <a class="resource-link" href="https://help.mews.com/s/article/reservation-report?language=fr" target="_blank">
+        <span class="rl-icon">📊</span>
+        <div><div class="rl-label">Rapport des réservations</div><div class="rl-desc">help.mews.com · Rapport arrivées / départs</div></div>
+        <span class="rl-arrow">↗</span>
+      </a>
+    </div>
+
+    <div id="ci-quiz" class="tab-content">
+      <div class="info-box green"><h5>Quiz de validation</h5>Testez vos connaissances sur le check-in Mews.</div>
+      <div class="quiz-q">
+        <h4>1. Où consulter la liste des arrivées du jour dans Mews ?</h4>
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="answer(this,'wrong')">Dans l'onglet Housekeeping</div>
+          <div class="quiz-opt" onclick="answer(this,'correct')">Tableau de bord → icône Arrivals</div>
+          <div class="quiz-opt" onclick="answer(this,'wrong')">Menu Rapports → Réservations</div>
+        </div>
+        <div class="quiz-feedback">✅ Correct ! Le tableau de bord centralise arrivées, départs et séjours en cours.</div>
+      </div>
+      <div class="quiz-q">
+        <h4>2. Que faire si la chambre assignée est en statut « Dirty » ?</h4>
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="answer(this,'wrong')">Faire le check-in quand même et prévenir la femme de chambre après</div>
+          <div class="quiz-opt" onclick="answer(this,'correct')">Changer l'attribution pour une chambre propre avant le check-in</div>
+          <div class="quiz-opt" onclick="answer(this,'wrong')">Remettre les clés en demandant au client d'attendre 10 min</div>
+        </div>
+        <div class="quiz-feedback">✅ Correct ! Ne jamais valider un check-in sur une chambre non propre.</div>
+      </div>
+      <div class="quiz-q">
+        <h4>3. Après le check-in, quel est le nouveau statut de la réservation ?</h4>
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="answer(this,'wrong')">« Arriving »</div>
+          <div class="quiz-opt" onclick="answer(this,'wrong')">« Confirmed »</div>
+          <div class="quiz-opt" onclick="answer(this,'correct')">« Checked-in »</div>
+        </div>
+        <div class="quiz-feedback">✅ Exact ! Le statut passe d'« Arriving » à « Checked-in » automatiquement.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- MODAL 2 : CHECK-OUT -->
+<div class="overlay" id="modal-1">
+<div class="modal">
+  <div class="modal-header">
+    <div>
+      <div class="modal-title">🗝️ Check-out & facturation</div>
+      <div class="modal-subtitle">Module 02 · Réception AM</div>
+    </div>
+    <button class="close-btn" onclick="closeModal(1)">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab(this,'co-steps')">📋 Étapes</button>
+      <button class="tab" onclick="switchTab(this,'co-links')">🔗 Ressources</button>
+      <button class="tab" onclick="switchTab(this,'co-quiz')">✅ Quiz</button>
+    </div>
+
+    <div id="co-steps" class="tab-content active">
+      <div class="info-box blue"><h5>Préparation des départs</h5>Chaque matin, vérifier le rapport des départs du jour : <strong>Dashboard → Departures</strong>. Identifier les comptes avec soldes impayés.</div>
+      <div class="steps-list">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h4>Ouvrir le profil du client partant</h4>
+            <p>Rechercher par nom ou numéro de chambre. Ouvrir la réservation → onglet <strong>« Billing »</strong> (Facturation).</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h4>Vérifier les éléments non facturés</h4>
+            <p>Tous les extras (minibar, restaurant, parking…) doivent être visibles dans les « Unpaid items » à gauche. Si un item manque : le poster manuellement avant de continuer.</p>
+            <div class="warning">⚠️ Un bill ne peut pas être réouvert facilement après clôture. Vérifier AVANT.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h4>Organiser les items dans le bon bill</h4>
+            <p>Déplacer les prestations vers le bill approprié : bill client, bill société ou bill agence. Utiliser la flèche ← pour transférer les items.</p>
+            <div class="tip">💡 Toujours imprimer / afficher un aperçu de la facture au client AVANT de valider.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h4>Encaissement</h4>
+            <p>Sélectionner le mode de paiement : CB (terminal Mews Payments), espèces, virement. Valider le paiement. Le bill se clôture automatiquement.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">5</div>
+          <div class="step-content">
+            <h4>Valider le check-out dans Mews</h4>
+            <p>Bouton <strong>« Check-out »</strong> sur la réservation. Confirmer. Le statut passe à « Checked-out ». La chambre passe en statut Housekeeping « Dirty ».</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">6</div>
+          <div class="step-content">
+            <h4>Récupérer les clés</h4>
+            <p>Demander les clés physiques au client. Désactiver les cartes magnétiques si applicable. Souhaiter un bon retour.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="co-links" class="tab-content">
+      <a class="resource-link" href="https://help.mews.com/s/article/how-to-check-out-a-reservation?language=fr" target="_blank">
+        <span class="rl-icon">📘</span>
+        <div><div class="rl-label">Comment procéder au check-out</div><div class="rl-desc">help.mews.com · Procédure officielle</div></div>
+        <span class="rl-arrow">↗</span>
+      </a>
+      <a class="resource-link" href="https://help.mews.com/s/article/check-out-report?language=fr" target="_blank">
+        <span class="rl-icon">📊</span>
+        <div><div class="rl-label">Le rapport Check-out</div><div class="rl-desc">help.mews.com · Rapport des départs</div></div>
+        <span class="rl-arrow">↗</span>
+      </a>
+      <a class="resource-link" href="https://help.mews.com/s/article/billing-screen-overview?language=fr" target="_blank">
+        <span class="rl-icon">🧾</span>
+        <div><div class="rl-label">L'écran de facturation</div><div class="rl-desc">help.mews.com · Bills, routing, paiement</div></div>
+        <span class="rl-arrow">↗</span>
+      </a>
+      <a class="resource-link" href="https://help.mews.com/s/article/How-to-track-open-bills?language=fr" target="_blank">
+        <span class="rl-icon">🔍</span>
+        <div><div class="rl-label">Suivre les factures ouvertes</div><div class="rl-desc">help.mews.com · Contrôler les bills impayés</div></div>
+        <span class="rl-arrow">↗</span>
+      </a>
+    </div>
+
+    <div id="co-quiz" class="tab-content">
+      <div class="quiz-q">
+        <h4>1. Que se passe-t-il si des « Unpaid items » restent en attente au check-out ?</h4>
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="answer(this,'wrong')">Mews les facture automatiquement</div>
+          <div class="quiz-opt" onclick="answer(this,'correct')">Mews bloque le check-out tant qu'il reste des items impayés</div>
+          <div class="quiz-opt" onclick="answer(this,'wrong')">Ils s'annulent après minuit</div>
+        </div>
+        <div class="quiz-feedback">✅ Exact ! Mews empêche le check-out tant que des items non réglés existent.</div>
+      </div>
+      <div class="quiz-q">
+        <h4>2. Pourquoi montrer un aperçu de la facture avant clôture ?</h4>
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="answer(this,'correct')">Car un bill fermé est très difficile à modifier (nécessite un avoir)</div>
+          <div class="quiz-opt" onclick="answer(this,'wrong')">C'est optionnel, uniquement pour les longs séjours</div>
+          <div class="quiz-opt" onclick="answer(this,'wrong')">Pour respecter la RGPD</div>
+        </div>
+        <div class="quiz-feedback">✅ Correct ! Une fois clôturé, il faut créer un avoir pour corriger.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- MODAL 3 : FACTURATION INDIVIDUELLE -->
+<div class="overlay" id="modal-2">
+<div class="modal">
+  <div class="modal-header">
+    <div>
+      <div class="modal-title">🧾 Facturation individuelle</div>
+      <div class="modal-subtitle">Module 03 · Comptabilité & Réception</div>
+    </div>
+    <button class="close-btn" onclick="closeModal(2)">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab(this,'fi-steps')">📋 Étapes</button>
+      <button class="tab" onclick="switchTab(this,'fi-links')">🔗 Ressources</button>
+      <button class="tab" onclick="switchTab(this,'fi-quiz')">✅ Quiz</button>
+    </div>
+
+    <div id="fi-steps" class="tab-content active">
+      <div class="info-box gold"><h5>Rappel Mews</h5>Dans Mews, toutes les factures sont liées au <strong>profil client</strong>, pas à la chambre. Un client peut avoir plusieurs bills ouverts simultanément.</div>
+      <div class="steps-list">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h4>Accéder à l'écran Billing</h4>
+            <p>Profil client → onglet <strong>« Billing »</strong>. Les items non payés apparaissent dans le panneau gauche « Unpaid items ».</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h4>Créer ou sélectionner un bill</h4>
+            <p>Un bill client par défaut existe. Pour une facture société : assigner la société au profil client, puis ouvrir le bill société via le bouton <strong>« Company »</strong>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h4>Affecter les prestations</h4>
+            <p>Cliquer sur la flèche ← d'un item pour le transférer dans le bill sélectionné. Vérifier le total avant de finaliser.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h4>Émettre une facture / invoice</h4>
+            <p>Si paiement différé : <strong>« Close to Invoice »</strong> → compléter les coordonnées de facturation → valider. Une facture PDF est générée avec une date d'échéance.</p>
+            <div class="tip">💡 Cette option doit être activée dans les paramètres de votre établissement.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">5</div>
+          <div class="step-content">
+            <h4>Émettre un avoir (rebate)</h4>
+            <p>Ouvrir un nouveau bill sur le même profil → recréer les mêmes items en valeur <strong>négative</strong> → clôturer le bill correctif. Les deux bills s'annulent mutuellement.</p>
+            <div class="warning">⚠️ Procédure à effectuer uniquement si une erreur de facturation est confirmée.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="fi-links" class="tab-content">
+      <a class="resource-link" href="https://help.mews.com/s/article/billing-screen-overview?language=fr" target="_blank">
+        <span class="rl-icon">📘</span>
+        <div><div class="rl-label">L'écran de facturation</div><div class="rl-desc">help.mews.com · Présentation complète du billing</div></div>
+        <span class="rl-arrow">↗</span>
+      </a>
+      <a class="resource-link" href="https://help.mews.com/s/article/manage-closed-bills-and-invoices?language=fr" target="_blank">
+        <span class="rl-icon">📄</span>
+        <div><div class="rl-label">Gérer les factures clôturées</div><div class="rl-desc">help.mews.com · Bills fermés & avoirs</div></div>
+        <span class="rl-arrow">↗</span>
+      </a>
+      <a class="resource-link" href="https://help.mews.com/s/article/Bill-and-invoice-printing-templates-in-Mews-Operations?language=fr" target="_blank">
+        <span class="rl-icon">🖨️</span>
+        <div><div class="rl-label">Modèles d'impression de factures</div><div class="rl-desc">help.mews.com · Templates bill & invoice</div></div>
+        <span class="rl-arrow">↗</span>
+      </a>
+      <a class="resource-link" href="https://help.mews.com/s/article/View-and-manage-billing-automations?language=fr" target="_blank">
+        <span class="rl-icon">⚙️</span>
+        <div><div class="rl-label">Automatisations de facturation</div><div class="rl-desc">help.mews.com · Automatiser les règles de billing</div></div>
+        <span class="rl-arrow">↗</span>
+      </a>
+      <a class="resource-link" href="https://help.mews.com/s/article/Company-billing-FAQs?language=fr" target="_blank">
+        <span class="rl-icon">🏢</span>
+        <div><div class="rl-label">FAQ Facturation des sociétés</div><div class="rl-desc">help.mews.com · Factures entreprise</div></div>
+        <span class="rl-arrow">↗</span>
+      </a>
+    </div>
+
+    <div id="fi-quiz" class="tab-content">
+      <div class="quiz-q">
+        <h4>1. Dans Mews, les factures sont liées à :</h4>
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="answer(this,'wrong')">Au numéro de chambre</div>
+          <div class="quiz-opt" onclick="answer(this,'correct')">Au profil client</div>
+          <div class="quiz-opt" onclick="answer(this,'wrong')">À la date d'arrivée</div>
+        </div>
+        <div class="quiz-feedback">✅ Exact ! Mews est centré sur le client, pas sur la chambre.</div>
+      </div>
+      <div class="quiz-q">
+        <h4>2. Comment corriger une facture déjà clôturée ?</h4>
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="answer(this,'wrong')">Supprimer la facture directement dans Mews</div>
+          <div class="quiz-opt" onclick="answer(this,'correct')">Créer un nouveau bill avec les mêmes items en valeur négative (avoir)</div>
+          <div class="quiz-opt" onclick="answer(this,'wrong')">Appeler le support Mews pour rouvrir le bill</div>
+        </div>
+        <div class="quiz-feedback">✅ Correct ! Le principe de l'avoir : recréer les items en négatif sur un nouveau bill.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- MODAL 4 : GROUPES -->
+<div class="overlay" id="modal-3">
+<div class="modal">
+  <div class="modal-header">
+    <div>
+      <div class="modal-title">👥 Facturation groupe</div>
+      <div class="modal-subtitle">Module 04 · Groupes & Séminaires</div>
+    </div>
+    <button class="close-btn" onclick="closeModal(3)">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab(this,'gr-steps')">📋 Étapes</button>
+      <button class="tab" onclick="switchTab(this,'gr-links')">🔗 Ressources</button>
+      <button class="tab" onclick="switchTab(this,'gr-quiz')">✅ Quiz</button>
+    </div>
+
+    <div id="gr-steps" class="tab-content active">
+      <div class="info-box blue"><h5>Spécificité groupes dans Mews</h5>Un groupe est une réservation bloc associant plusieurs chambres et éventuellement des services F&B, salles de réunion, etc. La facturation peut être centralisée (facture maître) ou scindée par chambre.</div>
+      <div class="steps-list">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h4>Accéder au bloc groupe</h4>
+            <p>Menu <strong>Réservations → Groupes</strong>. Rechercher le groupe par nom ou référence. Ouvrir le bloc pour voir l'ensemble des chambres.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h4>Check-in en masse</h4>
+            <p>Dans le bloc groupe, cocher toutes les réservations → bouton <strong>« Check-in all »</strong>. Vérifier que chaque chambre est propre avant de valider.</p>
+            <div class="tip">💡 Pour les grands groupes, effectuer le check-in par vagues si toutes les chambres ne sont pas encore prêtes.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h4>Paramétrer le routing de facturation</h4>
+            <p>Dans les réservations groupe, configurer les <strong>routing instructions</strong> : nuitées → facture société, extras personnels → bill individuel du client.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h4>Facture maître (Master bill)</h4>
+            <p>Ouvrir le profil de la société organisatrice → bill société. Y transférer toutes les prestations groupes (nuitées, F&B, salles). Émettre la facture via <strong>« Close to Invoice »</strong>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">5</div>
+          <div class="step-content">
+            <h4>Check-out groupe</h4>
+            <p>Cocher toutes les réservations avec bills soldés → <strong>« Check-out all »</strong>. Vérifier qu'aucun item impayé ne subsiste sur les bills individuels.</p>
+            <div class="warning">⚠️ Contrôler chaque bill individuel avant le check-out groupé : un seul impayé bloque l'ensemble.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="gr-links" class="tab-content">
+      <a class="resource-link" href="https://help.mews.com/s/article/get-to-know-group-billing?language=fr" target="_blank">
+        <span class="rl-icon">👥</span>
+        <div><div class="rl-label">Présentation de la facturation de groupe</div><div class="rl-desc">help.mews.com · Facturation groupe officielle</div></div>
+        <span class="rl-arrow">↗</span>
+      </a>
+      <a class="resource-link" href="https://help.mews.com/s/article/routing-rules?language=fr" target="_blank">
+        <span class="rl-icon">🔀</span>
+        <div><div class="rl-label">Routing rules (affectation des frais)</div><div class="rl-desc">help.mews.com · Automatiser la ventilation</div></div>
+        <span class="rl-arrow">↗</span>
+      </a>
+      <a class="resource-link" href="https://help.mews.com/s/article/Company-billing-FAQs?language=fr" target="_blank">
+        <span class="rl-icon">🏢</span>
+        <div><div class="rl-label">FAQ Facturation sociétés</div><div class="rl-desc">help.mews.com · Facture maître entreprise</div></div>
+        <span class="rl-arrow">↗</span>
+      </a>
+      <a class="resource-link" href="https://help.mews.com/s/article/Billing-automation-FAQs?language=fr" target="_blank">
+        <span class="rl-icon">⚙️</span>
+        <div><div class="rl-label">FAQ Automatisations de facturation</div><div class="rl-desc">help.mews.com · Règles de billing automatique</div></div>
+        <span class="rl-arrow">↗</span>
+      </a>
+    </div>
+
+    <div id="gr-quiz" class="tab-content">
+      <div class="quiz-q">
+        <h4>1. Pour facturer les nuitées d'un groupe à la société organisatrice, on utilise :</h4>
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="answer(this,'wrong')">Le bill individuel de chaque client</div>
+          <div class="quiz-opt" onclick="answer(this,'correct')">Le bill société avec routing configuré</div>
+          <div class="quiz-opt" onclick="answer(this,'wrong')">Un bill créé manuellement chaque matin</div>
+        </div>
+        <div class="quiz-feedback">✅ Correct ! Le routing dirige automatiquement les nuitées vers le bill société.</div>
+      </div>
+      <div class="quiz-q">
+        <h4>2. Que faire si un client du groupe veut régler ses extras personnels lui-même ?</h4>
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="answer(this,'wrong')">Les mettre sur la facture maître</div>
+          <div class="quiz-opt" onclick="answer(this,'correct')">Les laisser sur son bill individuel, hors routing société</div>
+          <div class="quiz-opt" onclick="answer(this,'wrong')">Créer un avoir puis re-facturer</div>
+        </div>
+        <div class="quiz-feedback">✅ Exact ! Le routing ne s'applique qu'aux items paramétrés (ex. nuitées). Les extras restent sur le bill individuel.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- MODAL 5 : NIGHT AUDIT -->
+<div class="overlay" id="modal-4">
+<div class="modal">
+  <div class="modal-header">
+    <div>
+      <div class="modal-title">🌙 Clôture & Night Audit</div>
+      <div class="modal-subtitle">Module 05 · Nuit / Superviseur</div>
+    </div>
+    <button class="close-btn" onclick="closeModal(4)">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab(this,'na-steps')">📋 Étapes</button>
+      <button class="tab" onclick="switchTab(this,'na-links')">🔗 Ressources</button>
+      <button class="tab" onclick="switchTab(this,'na-quiz')">✅ Quiz</button>
+    </div>
+
+    <div id="na-steps" class="tab-content active">
+      <div class="info-box blue"><h5>Night Audit dans Mews</h5>Mews est cloud-native : la bascule de journée est <strong>automatique à minuit</strong>. Le rôle de la nuit est de vérifier la cohérence des comptes et de produire les rapports, pas de lancer manuellement une clôture.</div>
+      <div class="steps-list">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h4>Contrôler les départs non clôturés</h4>
+            <p>Dashboard → <strong>Departures</strong> → filtrer « Overdue » (départs passés non traités). Contacter les clients concernés ou clôturer selon procédure établie.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h4>Vérifier les no-shows</h4>
+            <p>Identifier les réservations « Arriving » non arrivées. Appliquer la politique de no-show de l'hôtel : facturer les pénalités et changer le statut en <strong>« No-show »</strong>.</p>
+            <div class="tip">💡 Mews peut automatiser la facturation no-show si la règle a été configurée.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h4>Clôture caisse (Shift close)</h4>
+            <p>Menu <strong>Opérations → Caisse</strong>. Compter physiquement les espèces. Saisir le montant constaté → Mews génère l'écart vs montant théorique. Valider la fermeture de caisse.</p>
+            <div class="warning">⚠️ Tout écart de caisse doit être signalé au superviseur avec justificatif.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h4>Générer les rapports de nuit</h4>
+            <p>Rapports recommandés à consulter/exporter : <strong>Rapport d'occupation</strong>, <strong>Rapport des paiements</strong>, <strong>Rapport des réservations en cours</strong>. Ces rapports peuvent être programmés pour envoi auto par email.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">5</div>
+          <div class="step-content">
+            <h4>Passation de consignes</h4>
+            <p>Rédiger le rapport de nuit : incidents, clients VIP à surveiller, chambres hors service, demandes en attente. Transmettre à l'équipe du matin.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">6</div>
+          <div class="step-content">
+            <h4>Bascule automatique Mews</h4>
+            <p>Mews bascule la journée automatiquement à <strong>minuit</strong>. Toutes les nuitées du jour sont postées. Aucune action manuelle requise pour la bascule.</p>
+            <div class="tip">💡 Si un POS (restaurant, bar) dépasse minuit, les recettes seront postées sur le lendemain dans Mews.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="na-links" class="tab-content">
+      <a class="resource-link" href="https://help.mews.com/s/article/closing-operations?language=fr" target="_blank">
+        <span class="rl-icon">🔐</span>
+        <div><div class="rl-label">Clôture des opérations</div><div class="rl-desc">help.mews.com · Fermeture de caisse (Shift close)</div></div>
+        <span class="rl-arrow">↗</span>
+      </a>
+      <a class="resource-link" href="https://help.mews.com/s/article/night-audit?language=fr" target="_blank">
+        <span class="rl-icon">🌙</span>
+        <div><div class="rl-label">Night audit dans Mews</div><div class="rl-desc">help.mews.com · Procédure nocturne complète</div></div>
+        <span class="rl-arrow">↗</span>
+      </a>
+      <a class="resource-link" href="https://help.mews.com/s/article/post-petty-cash-transactions?language=fr" target="_blank">
+        <span class="rl-icon">💵</span>
+        <div><div class="rl-label">Gérer les transactions de petite caisse</div><div class="rl-desc">help.mews.com · Petty cash</div></div>
+        <span class="rl-arrow">↗</span>
+      </a>
+      <a class="resource-link" href="https://help.mews.com/s/article/scheduled-reports?language=fr" target="_blank">
+        <span class="rl-icon">📊</span>
+        <div><div class="rl-label">Rapports programmés</div><div class="rl-desc">help.mews.com · Export automatique par email</div></div>
+        <span class="rl-arrow">↗</span>
+      </a>
+      <a class="resource-link" href="https://help.mews.com/s/article/reservation-report?language=fr" target="_blank">
+        <span class="rl-icon">📋</span>
+        <div><div class="rl-label">Rapport des réservations</div><div class="rl-desc">help.mews.com · Rapport d'occupation en cours</div></div>
+        <span class="rl-arrow">↗</span>
+      </a>
+    </div>
+
+    <div id="na-quiz" class="tab-content">
+      <div class="quiz-q">
+        <h4>1. Dans Mews, à quelle heure s'effectue la bascule de journée ?</h4>
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="answer(this,'wrong')">Manuellement, quand le night auditor le décide</div>
+          <div class="quiz-opt" onclick="answer(this,'correct')">Automatiquement à minuit</div>
+          <div class="quiz-opt" onclick="answer(this,'wrong')">À 6h du matin lors du rapport quotidien</div>
+        </div>
+        <div class="quiz-feedback">✅ Exact ! Mews étant cloud-native, la bascule est automatique à minuit.</div>
+      </div>
+      <div class="quiz-q">
+        <h4>2. Lors de la clôture de caisse, un écart est constaté. Que faire ?</h4>
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="answer(this,'wrong')">Ajuster le montant dans Mews pour supprimer l'écart</div>
+          <div class="quiz-opt" onclick="answer(this,'correct')">Signaler l'écart au superviseur avec justificatif et valider la caisse avec l'écart réel</div>
+          <div class="quiz-opt" onclick="answer(this,'wrong')">Recommencer le comptage jusqu'à trouver le bon montant</div>
+        </div>
+        <div class="quiz-feedback">✅ Correct ! La traçabilité est essentielle. Ne jamais masquer un écart de caisse.</div>
+      </div>
+      <div class="quiz-q">
+        <h4>3. Que faire avec une réservation restée en statut « Arriving » le soir au coucher ?</h4>
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="answer(this,'wrong')">L'ignorer, Mews la gère seul</div>
+          <div class="quiz-opt" onclick="answer(this,'wrong')">La supprimer</div>
+          <div class="quiz-opt" onclick="answer(this,'correct')">La marquer « No-show » et facturer selon la politique hôtel</div>
+        </div>
+        <div class="quiz-feedback">✅ Exact ! Appliquer la politique no-show : facturation des pénalités et mise à jour du statut.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  Site de formation interne · Propulsé par <span>Mews PMS</span> · Usage exclusif équipe hôtel
+</footer>
+
+<script>
+  function openModule(i) {
+    document.getElementById('modal-' + i).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(i) {
+    document.getElementById('modal-' + i).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  // Close on overlay click
+  document.querySelectorAll('.overlay').forEach(el => {
+    el.addEventListener('click', function(e) {
+      if (e.target === el) {
+        el.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
+  });
+
+  function switchTab(btn, contentId) {
+    const modal = btn.closest('.modal-body');
+    modal.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    modal.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    modal.querySelector('#' + contentId).classList.add('active');
+  }
+
+  function answer(el, result) {
+    const q = el.closest('.quiz-q');
+    if (q.dataset.answered) return;
+    q.dataset.answered = '1';
+    el.classList.add(result);
+    const fb = q.querySelector('.quiz-feedback');
+    fb.classList.add('show');
+    if (result === 'correct') {
+      fb.classList.add('ok');
+    } else {
+      fb.classList.add('ko');
+      fb.textContent = '❌ Pas tout à fait — relisez la fiche étapes pour ce point.';
+      // Show correct
+      q.querySelectorAll('.quiz-opt').forEach(opt => {
+        if (opt.getAttribute('onclick').includes("'correct'")) opt.classList.add('correct');
+      });
+    }
+  }
+</script>
+</body>
+</html>
